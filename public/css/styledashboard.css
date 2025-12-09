@@ -1,0 +1,347 @@
+/* Colores de Marca */
+:root {
+    --plantae-green: #2ecc71; /* Verde principal */
+    --plantae-dark: #2c3e50; /* Títulos */
+    --plantae-light: #f4f7f6; /* Fondo del dashboard */
+    --card-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Base del Layout */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif; /* Usar la fuente de tu sitio */
+    background-color: var(--plantae-light);
+}
+
+/* 1. Barra Lateral (Sidebar) */
+.sidebar {
+    width: 250px;
+    background-color: var(--plantae-dark);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--plantae-green);
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.main-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav li a:hover, .main-nav li.active a {
+    background-color: rgba(46, 204, 113, 0.15); /* Verde con transparencia */
+    color: var(--plantae-green);
+    border-left: 4px solid var(--plantae-green);
+}
+/* (Nota: necesitarías iconos reales para las clases .icon-*) */
+
+/* 2. Contenido Principal */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    font-size: 1.8rem;
+    color: var(--plantae-dark);
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* 3. Indicadores Clave (KPI Grid) */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card, .chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.kpi-card h4 {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.kpi-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--plantae-dark);
+    margin-bottom: 5px;
+}
+
+.kpi-trend {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+.kpi-trend.success { color: var(--plantae-green); }
+.kpi-trend.warning { color: #f39c12; }
+.kpi-trend.danger { color: #e74c3c; }
+.kpi-trend.neutral { color: #34495e; }
+
+/* 4. Sección de Gráficas */
+.charts-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-placeholder {
+    height: 250px;
+    background-color: var(--plantae-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bdc3c7;
+}
+
+/* 5. Lista de Tareas */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+.task-list li {
+    background: white;
+    padding: 12px 20px;
+    border-left: 5px solid;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: var(--card-shadow);
+}
+.alert-danger { border-left-color: #e74c3c; color: #e74c3c; font-weight: bold; margin-right: 10px; }
+.alert-warning { border-left-color: #f39c12; color: #f39c12; font-weight: bold; margin-right: 10px; }
+.alert-success { border-left-color: var(--plantae-green); color: var(--plantae-green); font-weight: bold; margin-right: 10px; }
+/* Modificamos la sección para acomodar dos tablas */
+.data-tables-section {
+    display: grid;
+    /* Usamos dos columnas, similar a como estaban los gráficos */
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Contenedor de cada tabla (similar a .kpi-card) */
+.table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex; /* Usamos flex para ordenar el contenido */
+    flex-direction: column;
+}
+
+.table-box h3 {
+    font-size: 1.2rem;
+    color: var(--plantae-dark);
+    margin-bottom: 15px;
+}
+
+/* Contenedor para scroll horizontal en tablas muy anchas */
+.table-scroll {
+    overflow-x: auto;
+    flex-grow: 1; /* Permite que la tabla ocupe el espacio restante */
+    margin: 0 -20px; /* Extiende el scroll a los bordes del padding */
+    padding: 0 20px;
+}
+
+/* Estilo Base de la Tabla */
+.data-table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina los bordes dobles */
+    font-size: 0.95rem;
+}
+
+.data-table th, .data-table td {
+    padding: 10px 0;
+    text-align: left;
+}
+
+.data-table th {
+    color: #7f8c8d;
+    font-weight: bold;
+    border-bottom: 2px solid #ecf0f1; /* Línea de separación en el encabezado */
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid #ecf0f1; /* Línea de separación entre filas */
+    transition: background-color 0.2s;
+}
+
+.data-table tbody tr:hover {
+    background-color: #fcfcfc; /* Ligero hover en las filas */
+}
+
+/* Estilos para Badges (Estados) */
+.status-badge, .action-alert {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+.status-badge.success, .action-alert.success { background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.status-badge.warning, .action-alert.warning { background-color: rgba(243, 156, 18, 0.15); color: #f39c12; }
+.status-badge.danger, .action-alert.danger { background-color: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+.status-badge.neutral { background-color: rgba(189, 195, 199, 0.15); color: #7f8c8d; }
+
+/* Pie de Tabla (Link para ver más) */
+.table-footer {
+    text-align: right;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #ecf0f1;
+}
+
+.table-footer a {
+    color: var(--plantae-green);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Si hay espacio, ajustamos para que la segunda tabla quede más grande */
+@media (min-width: 1024px) {
+    .data-tables-section {
+        grid-template-columns: 3fr 2fr; /* Primera tabla más ancha (pedidos) */
+    }
+}
+
+
+/*Btn salir */
+        .logout-item {
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .logout-item:hover {
+            background-color: rgba(220, 53, 69, 0.8);
+        }
+
+        .logout-item a {
+            color: #ffcccb;
+        }
+
+        .logout-item i {
+            color: #ff9999;
+        }
+
+
+
+        .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.table-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.data-table thead {
+    background: #f4f6f8;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.data-table th, .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table tbody tr:hover {
+    background: #f9fbfc;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-small.edit {
+    background: #4dacff;
+    color: white;
+}
+
+.btn-small.danger {
+    background: #ff5f5f;
+    color: white;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: white;
+}
+
+.status-badge.success {
+    background: #27ae60;
+}
+
+.status-badge.neutral {
+    background: #7f8c8d;
+}
